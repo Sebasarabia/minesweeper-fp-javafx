@@ -32,7 +32,8 @@ First release.
 - Opening the cells around a number works in Two-strike games.
 - New starts another custom game after a custom game, instead of an Intermediate one.
 - Invalid sizes show a message instead of being ignored or crashing at startup.
-- Zooming starts from the current size, and the Fit button shows whether it is on.
+- Zooming starts from the current size, Fit shows the whole board at any size, and the Fit
+  button shows whether it is on.
 - `Tab` moves out of the board to the other controls.
-- The theme check no longer blocks the window, and runs system tools by absolute path on
+- The theme check no longer blocks the window when you switch back to it, and runs system tools by absolute path on
   macOS and Windows.

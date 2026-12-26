@@ -218,8 +218,6 @@ public final class GameWindow {
         Optional<ButtonType> choice = dialog.showAndWait();
         if (choice.filter(ButtonType.OK::equals).isPresent()) {
             start(customSettings(rows, cols, mines));
-        } else {
-            showSettings();
         }
     }
 

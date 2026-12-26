@@ -37,7 +37,8 @@ target/minesweeper/bin/minesweeper beginner
 
 This step needs a JDK without its own copy of JavaFX, such as Eclipse Temurin or Amazon
 Corretto. With a "Full" JDK such as Liberica Full, it stops with a `Hash of javafx.base`
-error.
+error. On Linux and macOS, keep the result in a folder without spaces in its path, because
+the start script that the JDK generates does not support them.
 
 ## How to play
 
