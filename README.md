@@ -19,7 +19,7 @@ cd minesweeper-fp-javafx
 ./mvnw javafx:run
 ```
 
-On Windows, use `mvnw.cmd javafx:run`.
+On Windows, use `mvnw.cmd javafx:run`. On Linux, the wrapper also needs `unzip`.
 
 To start with a specific game, pass a preset (`beginner`, `intermediate` or `advanced`) or
 `<rows> <cols> <mines>`, and add `--two-strike` for those rules:
