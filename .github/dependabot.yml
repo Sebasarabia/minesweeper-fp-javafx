@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    ignore:
+      # Stay on the JavaFX 21 line, because newer lines need a newer JDK.
+      - dependency-name: "org.openjfx:javafx-*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      maven-plugins: {patterns: ["org.apache.maven.plugins:*"]}
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    groups:
+      # init, analyze, and upload-sarif must move together or the analysis fails.
+      codeql: {patterns: ["github/codeql-action/*"]}
