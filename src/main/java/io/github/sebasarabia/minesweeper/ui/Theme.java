@@ -1,10 +1,10 @@
-package ui.fx;
+package io.github.sebasarabia.minesweeper.ui;
 
 import javafx.scene.paint.Color;
 
 /**
- * Minimal theme palette for the custom-drawn board.
- * Separates drawing colors from logic so we can switch light/dark easily.
+ * Minimal theme palette for the custom-drawn board. Separates drawing colors from logic so we can
+ * switch light/dark easily.
  */
 final class Theme {
     final Color tileRevealed;
@@ -27,8 +27,7 @@ final class Theme {
             Color mine,
             Color flagFill,
             Color flagPole,
-            Color[] numbers
-    ) {
+            Color[] numbers) {
         this.tileRevealed = tileRevealed;
         this.tileHidden = tileHidden;
         this.tileBorder = tileBorder;
@@ -37,7 +36,8 @@ final class Theme {
         this.mine = mine;
         this.flagFill = flagFill;
         this.flagPole = flagPole;
-        System.arraycopy(numbers, 0, numberColors, 0, Math.min(numbers.length, numberColors.length));
+        System.arraycopy(
+                numbers, 0, numberColors, 0, Math.min(numbers.length, numberColors.length));
     }
 
     Color numberColor(int n) {
@@ -56,18 +56,17 @@ final class Theme {
                 Color.web("#000000"), // mine (dark on light)
                 Color.web("#D32F2F"), // flag fill
                 Color.web("#333333"), // flag pole
-                new Color[]{
-                        null,
-                        Color.web("#1565C0"), // 1
-                        Color.web("#2E7D32"), // 2
-                        Color.web("#C62828"), // 3
-                        Color.web("#4527A0"), // 4
-                        Color.web("#6D4C41"), // 5
-                        Color.web("#00695C"), // 6
-                        Color.web("#212121"), // 7
-                        Color.web("#757575")  // 8
-                }
-        );
+                new Color[] {
+                    null,
+                    Color.web("#1565C0"), // 1
+                    Color.web("#2E7D32"), // 2
+                    Color.web("#C62828"), // 3
+                    Color.web("#4527A0"), // 4
+                    Color.web("#6D4C41"), // 5
+                    Color.web("#00695C"), // 6
+                    Color.web("#212121"), // 7
+                    Color.web("#757575") // 8
+                });
     }
 
     static Theme dark() {
@@ -80,17 +79,16 @@ final class Theme {
                 Color.web("#FFFFFF"), // mine (light on dark)
                 Color.web("#EF5350"), // flag fill
                 Color.web("#FAFAFA"), // flag pole
-                new Color[]{
-                        null,
-                        Color.web("#64B5F6"), // 1
-                        Color.web("#81C784"), // 2
-                        Color.web("#E57373"), // 3
-                        Color.web("#B39DDB"), // 4
-                        Color.web("#FFB74D"), // 5
-                        Color.web("#4DB6AC"), // 6
-                        Color.web("#E0E0E0"), // 7
-                        Color.web("#BDBDBD")  // 8
-                }
-        );
+                new Color[] {
+                    null,
+                    Color.web("#64B5F6"), // 1
+                    Color.web("#81C784"), // 2
+                    Color.web("#E57373"), // 3
+                    Color.web("#B39DDB"), // 4
+                    Color.web("#FFB74D"), // 5
+                    Color.web("#4DB6AC"), // 6
+                    Color.web("#E0E0E0"), // 7
+                    Color.web("#BDBDBD") // 8
+                });
     }
 }

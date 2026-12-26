@@ -1,0 +1,22 @@
+.root {
+    -fx-base: #202124;
+    -fx-background: #202124;
+    -fx-text-fill: #ececec;
+    -fx-background-color: #202124;
+}
+
+.label {
+    -fx-text-fill: #ececec;
+}
+
+.tool-bar {
+    -fx-background-color: #2a2b2e;
+}
+
+.separator *.line {
+    -fx-background-color: #444444;
+}
+
+.label.form-error {
+    -fx-text-fill: #ef9a9a;
+}
