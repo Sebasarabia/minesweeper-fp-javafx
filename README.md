@@ -1,110 +1,90 @@
-# BuscaMinas (Immutable Minesweeper)
+# minesweeper-fp-javafx
 
-BuscaMinas is a JavaFX Minesweeper built with a strongly functional core. The
-board is immutable: every action returns a new board instance, and the UI reacts
-to those updates. The result is easier reasoning about game state, safer undo/
-redo hooks, and cleaner UI code.
+[![CI](https://github.com/Sebasarabia/minesweeper-fp-javafx/actions/workflows/ci.yml/badge.svg)](https://github.com/Sebasarabia/minesweeper-fp-javafx/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Sebasarabia/minesweeper-fp-javafx/badge)](https://scorecard.dev/viewer/?uri=github.com/Sebasarabia/minesweeper-fp-javafx)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-## Features
+Minesweeper for the desktop, written in Java with a functional core: the board is
+immutable, and every move returns a new one. JavaFX draws it.
 
-- JavaFX desktop UI with keyboard, mouse, trackpad, and zoom support.
-- Automatic layout; fit-to-window or manual zoom with panning.
-- System-theme awareness: light/dark palette is picked from the OS when the
-  window gains focus. Mines change colour for high contrast in either mode.
-- Immutable board logic with pure `reveal`, `toggleFlag`, and `chord`
-  operations.
-- Configurable presets (Beginner / Intermediate / Advanced) plus custom games.
-- Safer first click: a safe zone is generated around the first reveal even on
-  very dense boards.
-- Two-strike safety: the first time you poke a mine it is revealed without
-  losing; touching that (or any other) mine again ends the round.
-- Clearing safe territory auto-reveals the bordering mines so you can plan the
-  next move without toggling flags.
+![A Beginner game in progress](docs/screenshot.png)
 
-## Requirements
+## Run it
 
-- JDK 17.
-- JavaFX SDK matching your JDK version, unless you run through Maven.
-
-## Getting Started
-
-### Clone
+You need JDK 21 or newer. The Maven wrapper downloads everything else.
 
 ```bash
-git clone <repo-url>
-cd BuscaMinas
+git clone https://github.com/Sebasarabia/minesweeper-fp-javafx.git
+cd minesweeper-fp-javafx
+./mvnw javafx:run
 ```
 
-### Run with Maven (recommended)
+On Windows, use `mvnw.cmd javafx:run`.
 
-The project ships with a `pom.xml` using the JavaFX Maven plugin. After
-installing Maven and a JDK:
+To start with a specific game, pass a preset (`beginner`, `intermediate` or `advanced`) or
+`<rows> <cols> <mines>`, and add `--two-strike` for those rules:
 
 ```bash
-mvn javafx:run
+./mvnw javafx:run -Djavafx.args="advanced --two-strike"
 ```
 
-The plugin resolves the JavaFX modules and launches the `app.Main` application.
-
-### Run manually via `java`
-
-If you prefer to start the application manually, supply the JavaFX SDK on the
-module path. Replace `/path/to/javafx-sdk` with the extracted SDK matching your
-JDK version.
+To build a standalone copy that runs without Java installed:
 
 ```bash
-JDK_HOME=/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home
-JFX_SDK=/path/to/javafx-sdk-17
-
-$JDK_HOME/bin/java \
-  --module-path "$JFX_SDK/lib" \
-  --add-modules javafx.controls,javafx.fxml \
-  -cp target/classes app.Main
+./mvnw javafx:jlink
+target/minesweeper/bin/minesweeper beginner
 ```
 
-You can also pass `beginner`, `intermediate`, `advanced`, or `<rows> <cols>
-<mines>` as CLI arguments to preselect a difficulty.
+This step needs a JDK without its own copy of JavaFX, such as Eclipse Temurin or Amazon
+Corretto. With a "Full" JDK such as Liberica Full, it stops with a `Hash of javafx.base`
+error.
 
-### Build without running
+## How to play
 
-```bash
-mvn clean compile
+| Action | Mouse | Keyboard |
+|---|---|---|
+| Move the selection | | Arrow keys |
+| Reveal a cell | Click | `Space` |
+| Add or remove a flag | Right-click | `F` |
+| Open the cells around a number | Double-click | `Enter` |
+| Zoom | `Ctrl`/`Cmd` + scroll, or pinch | `+`, `-`, `0` |
+| Pan | Scroll | |
+| New game | **New** | `Ctrl`/`Cmd` + `N` |
+
+The first cell you reveal is always safe, and so are its neighbours when the board has
+room. Opening the cells around a number works once the flags and visible mines next to it
+add up to that number.
+
+### Rules
+
+- **Classic:** revealing a mine ends the game.
+- **Two-strike:** the first mine is forgiven and the second ends the game. Opening safe
+  cells also shows the mines next to them. Revealing a mine that is already visible counts
+  as a strike.
+
+Boards can have up to 100 rows and 100 columns. The colours follow the system's light or
+dark theme when it can be detected, and are light otherwise.
+
+## How it works
+
+```text
+src/main/java/io/github/sebasarabia/minesweeper/
+  Main.java   Entry point; reads the command-line arguments
+  core/       Game rules, with no dependency on JavaFX
+  ui/         JavaFX window, canvas drawing and theme detection
 ```
 
-Compiled classes will be written to `target/classes`.
+- `GridBoard` implements the immutable `Board`. The mines are placed on the first reveal.
+- `MinePlacer` decides where the mines go. The game uses `RandomMinePlacer`, and the tests
+  use fixed layouts.
+- `BoardView` turns input into `UnaryOperator<Board>` functions. `GameWindow` applies them
+  and is the only place that holds the current board.
 
-## Project Structure
+## Contributing
 
-```
-src/
-  app/              -> JavaFX entry point (extends `Application`)
-  core/             -> Immutable board, mine placement interface & implementation
-  ui/fx/            -> JavaFX UI: window, custom canvas view, themes
-pom.xml             -> Maven build definition
-```
-
-Key classes:
-
-- `core.GridBoard` – immutable game board implementing `Board`.
-- `core.RandomMinePlacer` – mine generator supporting safe-zone trimming for
-  dense custom boards.
-- `ui.fx.FxMinesweeperView` – canvas-based renderer, handles input and emits
-  functional board operations.
-- `ui.fx.FxMinesweeperWindow` – orchestrates UI widgets, theme detection, and
-  board state.
-
-## Development Notes
-
-- The board is immutable; to add new actions follow the pattern of returning a
-  new `Board` from each operation.
-- UI interactions communicate via `UnaryOperator<Board>` callbacks so the
-  window owns the authoritative board instance.
-- JavaFX theme detection uses platform-specific commands (`defaults`, `reg`,
-  `gsettings`). If your environment does not support them, the app defaults to
-  light mode.
-- Scrolling pans the board (inverted axes per the current OS expectations).
-  Hold Ctrl/Cmd while scrolling or pinch to zoom.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems
+[privately](SECURITY.md).
 
 ## License
 
-See [LICENSE](LICENSE).
+[Apache-2.0](LICENSE)

@@ -1,0 +1,22 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce, including board size and rules
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Release or commit, operating system and Java version
+    validations:
+      required: true
