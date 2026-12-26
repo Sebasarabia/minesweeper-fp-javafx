@@ -1,4 +1,4 @@
-package core;
+package io.github.sebasarabia.minesweeper.core;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 
+/** Places mines at random, keeping the first cell and, where possible, its neighbours free. */
 public final class RandomMinePlacer implements MinePlacer {
     private final Random rng;
 
@@ -34,14 +35,16 @@ public final class RandomMinePlacer implements MinePlacer {
                 int nr = safeR + dr;
                 int nc = safeC + dc;
                 if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
-                    safeCells.add(new int[]{nr, nc});
+                    safeCells.add(new int[] {nr, nc});
                 }
             }
         }
 
         int maxSafe = Math.max(1, rows * cols - mineCount);
         if (safeCells.size() > maxSafe) {
-            safeCells.sort(Comparator.comparingInt(cell -> -distanceSquared(cell[0], cell[1], safeR, safeC)));
+            safeCells.sort(
+                    Comparator.comparingInt(
+                            cell -> -distanceSquared(cell[0], cell[1], safeR, safeC)));
             while (safeCells.size() > maxSafe) {
                 safeCells.remove(0); // trim farthest first
             }
@@ -56,7 +59,7 @@ public final class RandomMinePlacer implements MinePlacer {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 if (!safeSet.contains(key(r, c))) {
-                    candidates.add(new int[]{r, c});
+                    candidates.add(new int[] {r, c});
                 }
             }
         }
