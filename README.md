@@ -1,9 +1,5 @@
 # minesweeper-fp-javafx
 
-[![CI](https://github.com/Sebasarabia/minesweeper-fp-javafx/actions/workflows/ci.yml/badge.svg)](https://github.com/Sebasarabia/minesweeper-fp-javafx/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Sebasarabia/minesweeper-fp-javafx/badge)](https://scorecard.dev/viewer/?uri=github.com/Sebasarabia/minesweeper-fp-javafx)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-
 Minesweeper for the desktop, written in Java with a functional core: the board is
 immutable, and every move returns a new one. JavaFX draws it.
 
