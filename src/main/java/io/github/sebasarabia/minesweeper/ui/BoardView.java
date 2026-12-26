@@ -22,7 +22,8 @@ import javafx.scene.text.TextAlignment;
 final class BoardView extends Region {
     private static final double PAD = 8.0;
     private static final double BASE_CELL = 28.0; // for zoom
-    private static final double MIN_CELL = 14.0;
+    private static final double MIN_ZOOM = 0.5;
+    private static final double MAX_ZOOM = 3.0;
 
     private Board board;
     private final Consumer<UnaryOperator<Board>> boardChangeListener;
@@ -216,15 +217,17 @@ final class BoardView extends Region {
         return cellSize(fitToWindow.get()) / BASE_CELL;
     }
 
-    private static double clampZoom(double z) {
-        return clamp(z, 0.5, 3.0);
+    /** Limits the zoom, always allowing the size at which the board fits the window. */
+    private double clampZoom(double z) {
+        double fitted = cellSize(true) / BASE_CELL;
+        return clamp(z, Math.min(MIN_ZOOM, fitted), Math.max(MAX_ZOOM, fitted));
     }
 
     private double cellSize(boolean fit) {
-        if (!fit) return Math.max(MIN_CELL, BASE_CELL * zoom);
+        if (!fit) return BASE_CELL * zoom;
         double w = getWidth() - 2 * PAD;
         double h = getHeight() - 2 * PAD;
-        return Math.max(MIN_CELL, Math.min(w / board.cols(), h / board.rows()));
+        return Math.max(1, Math.min(w / board.cols(), h / board.rows()));
     }
 
     /* ------------ Layout / metrics ------------ */
@@ -280,7 +283,7 @@ final class BoardView extends Region {
         int rows = board.rows(), cols = board.cols();
 
         // scale font by cell
-        g.setFont(Font.font(Math.max(12, m.cell() * 0.6)));
+        g.setFont(Font.font(m.cell() * 0.6));
         g.setTextAlign(TextAlignment.CENTER);
         g.setTextBaseline(VPos.CENTER);
 
@@ -353,7 +356,7 @@ final class BoardView extends Region {
     }
 
     private void clampPan() {
-        double cell = Math.max(MIN_CELL, BASE_CELL * zoom);
+        double cell = cellSize(false);
         double gridW = board.cols() * cell;
         double gridH = board.rows() * cell;
         double w = Math.max(getWidth(), 1);

@@ -92,12 +92,18 @@ class GridBoardTest {
 
     @Test
     void twoStrikeForgivesTheFirstMineAndEndsOnTheSecond() {
-        Board first = board(TWO_MINES, 2, Rules.TWO_STRIKE).reveal(0, 0);
+        Board opened = board(TWO_MINES, 2, Rules.TWO_STRIKE).reveal(1, 0);
+        assertEquals(VisibleState.REVEALED, opened.visibleAt(0, 0));
+        assertEquals(VisibleState.HIDDEN, opened.visibleAt(0, 2));
 
-        assertFalse(first.isLost());
-        assertEquals(VisibleState.REVEALED, first.visibleAt(0, 0));
-        assertTrue(first.reveal(0, 0).isLost());
-        assertTrue(first.reveal(0, 2).isLost());
+        for (int col : new int[] {0, 2}) { // a mine already shown, and a hidden one
+            Board first = opened.reveal(0, col);
+
+            assertFalse(first.isLost());
+            assertEquals(VisibleState.REVEALED, first.visibleAt(0, col));
+            assertTrue(first.reveal(0, 0).isLost());
+            assertTrue(first.reveal(0, 2).isLost());
+        }
     }
 
     @Test
